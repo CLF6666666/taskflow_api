@@ -1,0 +1,14 @@
+name: tests                        # ① 给任务起名，显示在 GitHub 页面上
+on:                                # ② 什么时候触发
+  push:                            # ③ 触发动作：push 代码
+    branches: [main]               # ④ 只盯 main 分支
+jobs:                              # ⑤ 任务清单
+  test:                            # ⑥ 这个任务叫 test
+    runs-on: ubuntu-latest         # ⑦ 在 GitHub 免费 Linux 电脑上跑
+    steps:                         # ⑧ 具体步骤，从上往下
+      - uses: actions/checkout@v4           # ⑨ 把你的代码下载到那台电脑
+      - uses: astral-sh/setup-uv@v5         # ⑩ 装 uv 工具
+      - run: uv sync                        # ⑪ 按 pyproject.toml 装依赖
+      - run: uv run pytest -q               # ⑫ 跑测试
+
+

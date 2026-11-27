@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+.idea/
+异步改造清单.md
+第2关-施工图.md
+第3关-施工图.md
+第4关-施工图.md
+第5关-施工图.md
+项目骨架-照着写.md
+
+
