@@ -9,6 +9,8 @@ jobs:                              # ⑤ 任务清单
       - uses: actions/checkout@v4           # ⑨ 把你的代码下载到那台电脑
       - uses: astral-sh/setup-uv@v5         # ⑩ 装 uv 工具
       - run: uv sync                        # ⑪ 按 pyproject.toml 装依赖
-      - run: uv run pytest -q               # ⑫ 跑测试
+      - name: 准备测试配置
+        run: cp .env.example .env           # ⑫ 空电脑上没有 .env，用示例文件生成一份
+      - run: uv run pytest -q               # ⑬ 跑测试
 
 
