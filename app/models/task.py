@@ -8,4 +8,5 @@ class Task(Base):
     title = mapped_column(String(200))
     description = mapped_column(String(1000),nullable=True)
     completed = mapped_column(Boolean,default=False)
+    priority = mapped_column(Integer, server_default ='0')
     owner_id = mapped_column(Integer,ForeignKey("users.id"))
