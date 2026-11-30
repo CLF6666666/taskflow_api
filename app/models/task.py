@@ -5,7 +5,7 @@ from sqlalchemy import Integer,String,Boolean,ForeignKey
 class Task(Base):
     __tablename__ = "tasks"
     id = mapped_column(Integer, primary_key=True)
-    title = mapped_column(String(200))
+    title = mapped_column(String(500))
     description = mapped_column(String(1000),nullable=True)
     completed = mapped_column(Boolean,default=False)
     priority = mapped_column(Integer, server_default ='0')
